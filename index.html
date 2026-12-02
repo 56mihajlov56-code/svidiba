@@ -83,7 +83,30 @@
         /* МЕСТО */
         .place { margin-bottom: 25px; }
         .place:last-child { margin-bottom: 0; }
-        .place img { width: 100%; border-radius: 12px; margin: 12px 0; }
+        .place img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 12px; margin: 12px 0; }
+
+        /* ДРЕСС-КОД */
+        .dresscode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .dresscode-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+        .color-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+        }
 
         /* КНОПКИ */
         .btn {
@@ -133,8 +156,7 @@
 
 <script>
     const CONFIG = {
-        // Название файла с фото (загрузите его в корень репозитория)
-        heroImage: "4.jpg",
+        heroImage: "4.jpg", // Главное фото пары
         
         groomName: "КИРИЛЛ",
         brideName: "ДАРЬЯ",
@@ -142,16 +164,13 @@
         calendarYear: 2027,
         calendarMonth: 6, 
         calendarDay: 11,
-        place1: {
-            address: "Роспись пройдет по адресу:<br>ул. Молодогвардейская, 238<br>«Дворец бракосочетания»",
-            image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600",
-            mapLink: "https://yandex.ru/maps/?text=Молодогвардейская 238"
-        },
+        
         place2: {
-            address: "Инфинити просп. Победы, 114/4",
-            image: "5.jpg",
-            mapLink: "https://yandex.ru/maps/org/infiniti/210822717951?si=dutdk23veu9czzcgqgb9bwptum"
+            address: "Инфинити<br>просп. Победы, 114/4",
+            image: "5.jpg", // Фото места
+            mapLink: "https://yandex.ru/maps/org/infiniti/210822717951"
         },
+        
         telegramChat: "https://max.ru/join/wYFN2v_PftYUcBskORoW5gL2INOZaHNg09Ws_nve_SU",
         googleScriptUrl: "https://script.google.com/macros/s/AKfycbzcnAK685P9E-qLqkubLNBdBgto1zDXS8L1855PysCTjkoIH6i6Hw2magHYZ_BswXbn/exec"
     };
@@ -190,7 +209,7 @@
         <h2>МЕСТО<br>ПРОВЕДЕНИЯ</h2>
         <div class="place">
             <p id="place2Address"></p>
-            <img id="place2Img" alt="">
+            <img id="place2Img" alt="Фото ресторана">
             <a id="place2Map" href="#" target="_blank" class="btn dark-btn">Построить маршрут</a>
         </div>
     </section>
@@ -201,6 +220,42 @@
         <p>Пожалуйста, не дарите нам цветы —<br>нам будет грустно оставить их после праздника. Если вы хотите порадовать нас, оформите для неё цветочную подписку — пусть свежие букеты напоминают о тёплом дне ещё долго после свадьбы</p>
         <div style="margin-top:20px;">
             <a href="https://flowwow.com" target="_blank" class="btn dark-btn">Оформить подписку</a>
+        </div>
+    </section>
+
+    <!-- ДРЕСС-КОД -->
+    <section class="card dark">
+        <h2>ДРЕСС-КОД</h2>
+        <p>Нам будет очень приятно, если вы поддержите цветовую гамму нашего праздника</p>
+        <div class="dresscode-grid">
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #5a3d31;"></div>
+                <span>Коричневый</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #d3cbb8;"></div>
+                <span>Бежевый</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #fcf4b5;"></div>
+                <span>Слив. масло</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #9aaa85;"></div>
+                <span>Оливковый</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #f3c0cc;"></div>
+                <span>Нежно-розовый</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #111111;"></div>
+                <span>Черный</span>
+            </div>
+            <div class="dresscode-item">
+                <div class="color-circle" style="background-color: #fdfcf0;"></div>
+                <span>Молочный</span>
+            </div>
         </div>
     </section>
 
@@ -223,12 +278,24 @@
                 <input type="text" name="guests" placeholder="Анна, Иван, Стас">
             </label>
 
+            <!-- ВЫБОР ЕДЫ -->
+            <p class="q-title">Предпочтения по еде<br><small>Можно выбрать несколько вариантов</small></p>
+            <label class="check"><input type="checkbox" name="food" value="Курица"> Курица</label>
+            <label class="check"><input type="checkbox" name="food" value="Рыба"> Рыба</label>
+            <label class="check"><input type="checkbox" name="food" value="Мясо"> Мясо</label>
+
+            <!-- АЛКОГОЛЬ -->
             <p class="q-title">Предпочтения по алкоголю<br><small>Можно выбрать несколько вариантов</small></p>
             <label class="check"><input type="checkbox" name="alcohol" value="Шампанское"> Шампанское</label>
-            <label class="check"><input type="checkbox" name="alcohol" value="вино"> Вино</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Вино"> Вино</label>
             <label class="check"><input type="checkbox" name="alcohol" value="Водка"> Водка</label>
             <label class="check"><input type="checkbox" name="alcohol" value="Сок"> Сок</label>
             <label class="check"><input type="checkbox" name="alcohol" value="Не пью алкоголь"> Не пью алкоголь</label>
+
+            <!-- СВОЙ ВАРИАНТ АЛКОГОЛЯ -->
+            <label style="margin-top:15px;">Свой вариант (напишите, если чего-то не хватает)
+                <input type="text" name="alcohol_custom" placeholder="Например: Виски, Джин...">
+            </label>
 
             <button type="submit" class="btn submit-btn">Отправить</button>
             <p id="formStatus" class="form-status"></p>
@@ -250,7 +317,7 @@
 <script>
     /* ============ ЛОГИКА САЙТА ============ */
 
-    // 1. Заполнение данных из CONFIG (С проверками на наличие элементов)
+    // 1. Заполнение данных из CONFIG
     const elHero = document.getElementById('heroPhoto');
     if (elHero) elHero.src = CONFIG.heroImage;
 
@@ -259,15 +326,6 @@
 
     const elYear = document.getElementById('yearLabel');
     if (elYear) elYear.textContent = CONFIG.calendarYear;
-
-    const elP1Addr = document.getElementById('place1Address');
-    if (elP1Addr) elP1Addr.innerHTML = CONFIG.place1.address;
-
-    const elP1Img = document.getElementById('place1Img');
-    if (elP1Img) elP1Img.src = CONFIG.place1.image;
-
-    const elP1Map = document.getElementById('place1Map');
-    if (elP1Map) elP1Map.href = CONFIG.place1.mapLink;
 
     const elP2Addr = document.getElementById('place2Address');
     if (elP2Addr) elP2Addr.innerHTML = CONFIG.place2.address;
@@ -362,13 +420,24 @@
             const submitBtn = form.querySelector('.submit-btn');
 
             const formData = new FormData(form);
-            const alcohol = formData.getAll('alcohol').join(', ');
+            
+            // Собираем галочки
+            const food = formData.getAll('food').join(', ');
+            const alcoholChecks = formData.getAll('alcohol').join(', ');
+            const alcoholCustom = formData.get('alcohol_custom');
+            
+            // Объединяем алкоголь из галочек и свой вариант
+            let finalAlcohol = alcoholChecks;
+            if (alcoholCustom) {
+                finalAlcohol = finalAlcohol ? `${finalAlcohol}, ${alcoholCustom}` : alcoholCustom;
+            }
             
             const data = {
                 name: formData.get('name'),
                 attend: formData.get('attend'),
                 guests: formData.get('guests'),
-                alcohol: alcohol,
+                food: food,
+                alcohol: finalAlcohol,
                 date: new Date().toLocaleString('ru-RU')
             };
 
