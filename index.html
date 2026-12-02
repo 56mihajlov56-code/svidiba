@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадьба</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* ============ СТИЛИ ============ */
+        :root {
+            --bg-dark: #1a1a1a;
+            --card-dark: #2a2a2a;
+            --card-light: #f4f4f4;
+            --text-light: #f0f0f0;
+            --text-dark: #1a1a1a;
+            --accent: #b8a58b;
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; letter-spacing: 3px; }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            border-radius: 16px;
+            padding: 35px 25px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card.dark { background: var(--card-dark); color: var(--text-light); }
+        .card.light { background: var(--card-light); color: var(--text-dark); }
+
+        /* HERO */
+        .hero { padding: 0; overflow: hidden; position: relative; background: #000; }
+        .hero-photo { width: 100%; height: 480px; object-fit: cover; opacity: 0.9; display: block; }
+        .hero-names {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+            line-height: 1;
+        }
+
+        /* ТАЙМЕР */
+        .timer { display: flex; justify-content: space-around; }
+        .timer div { display: flex; flex-direction: column; }
+        .timer span { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; }
+        .timer small { font-size: 0.7rem; letter-spacing: 2px; opacity: 0.6; text-transform: uppercase; }
+
+        /* ПРИГЛАШЕНИЕ */
+        .card h2 { font-size: 2rem; margin-bottom: 20px; line-height: 1.2; }
+        .card p { font-size: 0.9rem; opacity: 0.85; }
+        .divider { height: 1px; background: var(--border); margin: 25px 0; }
+        .month-year { display: flex; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 10px; }
+
+        /* КАЛЕНДАРЬ */
+        .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 0.8rem; }
+        .calendar .dow { opacity: 0.5; font-size: 0.7rem; text-transform: uppercase; }
+        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .calendar .day.highlight { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+        .calendar .day.empty { visibility: hidden; }
+
+        /* МЕСТО */
+        .place { margin-bottom: 25px; }
+        .place:last-child { margin-bottom: 0; }
+        .place img { width: 100%; border-radius: 12px; margin: 12px 0; }
+
+        /* КНОПКИ */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn.dark-btn { background: var(--card-dark); color: #fff; }
+        .btn.dark-btn:hover { background: #000; }
+
+        /* ФОРМА */
+        .rsvp-form { text-align: left; margin-top: 25px; }
+        .rsvp-form label { display: block; font-size: 0.85rem; margin-bottom: 15px; opacity: 0.9; }
+        .rsvp-form input[type="text"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            margin-top: 5px;
+        }
+        .rsvp-form input[type="text"]::placeholder { color: rgba(255,255,255,0.3); }
+        .q-title { font-size: 0.85rem; margin: 20px 0 10px; opacity: 0.9; }
+        .q-title small { opacity: 0.6; font-size: 0.75rem; }
+        .radio, .check { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; margin-bottom: 10px; cursor: pointer; }
+        .radio input, .check input { accent-color: var(--accent); width: 16px; height: 16px; }
+        .submit-btn { width: 100%; margin-top: 25px; background: #f0f0f0; color: #1a1a1a; padding: 15px; }
+        .submit-btn:hover { background: #fff; }
+        .form-status { text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--accent); }
+
+        /* ФУТЕР */
+        .footer { text-align: center; padding: 40px 0 60px; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; letter-spacing: 3px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- БЛОК НАСТРОЕК — МЕНЯЙТЕ ТОЛЬКО ЗДЕСЬ          -->
+<!-- ============================================= -->
+<script>
+    const CONFIG = {
+        // 1. Главное фото пары
+        heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+        
+        // 2. Имена
+        groomName: "Кирилл",
+        brideName: "Дарья",
+        
+        // 3. Дата свадьбы
+        weddingDate: "2026-08-02T15:00:00",
+        
+        // 4. Календарь
+        calendarYear: 2026,
+        calendarMonth: 8, // 8 = август
+        calendarDay: 5,
+        
+        // 5. Место
+        place1: {
+            address: "Роспись пройдет по адресу:<br>ул. Молодогвардейская, 238<br>«Дворец бракосочетания»",
+            image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600",
+            mapLink: "https://yandex.ru/maps/?text=Молодогвардейская 238"
+        },
+        place2: {
+            address: "Церемония и банкет:<br>Volga Plaza, ул. Красноармейская, 15",
+            image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600",
+            mapLink: "https://yandex.ru/maps/?text=Красноармейская 15"
+        },
+        
+        // 6. Ссылка на Telegram-чат
+        telegramChat: "https://t.me/your_chat_link",
+        
+        // 7. ВАЖНО: Ссылка на ваш Google Apps Script
+        googleScriptUrl: "https://script.google.com/macros/s/AKfycbzcnAK685P9E-qLqkubLNBdBgto1zDXS8L1855PysCTjkoIH6i6Hw2magHYZ_BswXbn/exec"
+    };
+</script>
+
+<main class="container">
+
+    <!-- HERO -->
+    <section class="card hero">
+        <img id="heroPhoto" class="hero-photo" alt="Фото пары">
+        <h1 class="hero-names" id="coupleNames"></h1>
+    </section>
+
+    <!-- ТАЙМЕР -->
+    <section class="card dark">
+        <div class="timer" id="timer">
+            <div><span id="days">0</span><small>дней</small></div>
+            <div><span id="hours">0</span><small>часов</small></div>
+            <div><span id="minutes">0</span><small>минут</small></div>
+            <div><span id="seconds">0</span><small>секунд</small></div>
+        </div>
+    </section>
+
+    <!-- ПРИГЛАШЕНИЕ -->
+    <section class="card dark">
+        <h2>ДОРОГИЕ<br>ГОСТИ</h2>
+        <p>Приглашаем отпраздновать самое важное событие в нашей жизни —<br>день нашей свадьбы!</p>
+        <div class="divider"></div>
+        <div class="month-year"><span>АВГУСТ</span><span id="yearLabel"></span></div>
+        <div class="calendar" id="calendar"></div>
+        <p style="margin-top:20px;">Мы будем рады видеть вас в кругу наших гостей!</p>
+    </section>
+
+    <!-- МЕСТО ПРОВЕДЕНИЯ -->
+    <section class="card light">
+        <h2>МЕСТО<br>ПРОВЕДЕНИЯ</h2>
+        <div class="place">
+            <p id="place1Address"></p>
+            <img id="place1Img" alt="">
+            <a id="place1Map" href="#" target="_blank" class="btn dark-btn">Построить маршрут</a>
+        </div>
+        <div class="place">
+            <p id="place2Address"></p>
+            <img id="place2Img" alt="">
+            <a id="place2Map" href="#" target="_blank" class="btn dark-btn">Построить маршрут</a>
+        </div>
+    </section>
+
+    <!-- ДЕТАЛИ -->
+    <section class="card light">
+        <h2>ДЕТАЛИ</h2>
+        <p>Пожалуйста, не дарите нам цветы —<br>нам будет грустно оставить их после праздника. Если вы хотите порадовать невесту, оформите для неё цветочную подписку — пусть свежие букеты напоминают о тёплом дне ещё долго после свадьбы</p>
+        <div style="margin-top:20px;">
+            <a href="https://flowwow.com" target="_blank" class="btn dark-btn">Оформить подписку</a>
+        </div>
+    </section>
+
+    <!-- АНКЕТА -->
+    <section class="card dark">
+        <h2>АНКЕТА</h2>
+        <p>Подтвердите своё присутствие<br>до 6 июля</p>
+
+        <form id="rsvpForm" class="rsvp-form">
+            <label>Ваше имя и фамилия
+                <input type="text" name="name" required placeholder="Иван Иванов">
+            </label>
+
+            <p class="q-title">Планируете ли вы присутствовать?</p>
+            <label class="radio"><input type="radio" name="attend" value="Да, с радостью приду" required> Да, с радостью приду</label>
+            <label class="radio"><input type="radio" name="attend" value="Нет, к сожалению, не получится"> Нет, к сожалению, не получится</label>
+            <label class="radio"><input type="radio" name="attend" value="Пока не уверен(а), сообщу"> Пока не уверен(а), сообщу</label>
+
+            <label style="margin-top:20px;">В каком составе вы планируете присутствовать?
+                <input type="text" name="guests" placeholder="Анна, Иван, Стас">
+            </label>
+
+            <p class="q-title">Предпочтения по алкоголю<br><small>Можно выбрать несколько вариантов</small></p>
+            <label class="check"><input type="checkbox" name="alcohol" value="Шампанское"> Шампанское</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Белое вино"> Белое вино</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Коньяк"> Коньяк</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Водка"> Водка</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Сок"> Сок</label>
+            <label class="check"><input type="checkbox" name="alcohol" value="Не пью алкоголь"> Не пью алкоголь</label>
+
+            <button type="submit" class="btn submit-btn">Отправить</button>
+            <p id="formStatus" class="form-status"></p>
+        </form>
+    </section>
+
+    <!-- ОБЩИЙ ЧАТ -->
+    <section class="card light">
+        <h2>ОБЩИЙ ЧАТ</h2>
+        <p>Вступайте в наш чат в Telegram. Там мы будем делиться впечатлениями, эмоциями, фото и видео</p>
+        <div style="margin-top:20px;">
+            <a id="telegramLink" href="#" target="_blank" class="btn dark-btn">Вступить в чат</a>
+        </div>
+    </section>
+
+    <div class="footer">ДО СКОРОЙ ВСТРЕЧИ</div>
+</main>
+
+<script>
+    /* ============ ЛОГИКА САЙТА ============ */
+
+    // 1. Заполнение данных из CONFIG
+    document.getElementById('heroPhoto').src = CONFIG.heroImage;
+    document.getElementById('coupleNames').innerHTML = `${CONFIG.groomName}<br>&<br>${CONFIG.brideName}`;
+    document.getElementById('yearLabel').textContent = CONFIG.calendarYear;
+
+    document.getElementById('place1Address').innerHTML = CONFIG.place1.address;
+    document.getElementById('place1Img').src = CONFIG.place1.image;
+    document.getElementById('place1Map').href = CONFIG.place1.mapLink;
+
+    document.getElementById('place2Address').innerHTML = CONFIG.place2.address;
+    document.getElementById('place2Img').src = CONFIG.place2.image;
+    document.getElementById('place2Map').href = CONFIG.place2.mapLink;
+
+    document.getElementById('telegramLink').href = CONFIG.telegramChat;
+
+    // 2. Календарь
+    function renderCalendar() {
+        const cal = document.getElementById('calendar');
+        const dows = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
+        dows.forEach(d => {
+            const el = document.createElement('div');
+            el.className = 'dow';
+            el.textContent = d;
+            cal.appendChild(el);
+        });
+
+        const year = CONFIG.calendarYear;
+        const month = CONFIG.calendarMonth - 1; // JS месяцы с 0
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        // Получаем день недели первого дня (0 = Вс, 1 = Пн...)
+        let firstDow = firstDay.getDay();
+        if (firstDow === 0) firstDow = 7; // делаем Вс = 7
+        
+        // Пустые ячейки до начала месяца
+        for (let i = 1; i < firstDow; i++) {
+            const el = document.createElement('div');
+            el.className = 'day empty';
+            cal.appendChild(el);
+        }
+
+        // Дни месяца
+        for (let d = 1; d <= daysInMonth; d++) {
+            const el = document.createElement('div');
+            el.className = 'day';
+            el.textContent = d;
+            if (d === CONFIG.calendarDay) el.classList.add('highlight');
+            cal.appendChild(el);
+        }
+    }
+    renderCalendar();
+
+    // 3. Таймер
+    function updateTimer() {
+        const target = new Date(CONFIG.weddingDate).getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff < 0) {
+            document.getElementById('timer').innerHTML = '<div style="width:100%">Этот день настал!</div>';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // 4. Отправка формы в Google Таблицу
+    document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const status = document.getElementById('formStatus');
+        const submitBtn = form.querySelector('.submit-btn');
+
+        // Собираем данные
+        const formData = new FormData(form);
+        const alcohol = formData.getAll('alcohol').join(', ');
+        
+        const data = {
+            name: formData.get('name'),
+            attend: formData.get('attend'),
+            guests: formData.get('guests'),
+            alcohol: alcohol,
+            date: new Date().toLocaleString('ru-RU')
+        };
+
+        // Блокируем кнопку
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+        status.textContent = '';
+
+        try {
+            // Отправляем данные в Google Apps Script
+            // Используем no-cors, так как Google Script не отдаёт CORS-заголовки
+            await fetch(CONFIG.googleScriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify(data)
+            });
+
+            status.style.color = '#b8a58b';
+            status.textContent = 'Спасибо! Ваш ответ сохранён.';
+            form.reset();
+        } catch (err) {
+            console.error(err);
+            status.style.color = '#ff6b6b';
+            status.textContent = 'Ошибка отправки. Попробуйте ещё раз.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить';
+        }
+    });
+</script>
+/ * googleScriptUrl
+</body>
+</html>
