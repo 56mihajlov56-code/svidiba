@@ -140,16 +140,16 @@
         heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
         
         // 2. Имена
-        groomName: "Кирилл",
-        brideName: "Дарья",
+        groomName: "КИРИЛЛ",
+        brideName: "ДАРЬЯ",
         
         // 3. Дата свадьбы
         weddingDate: "2026-08-02T15:00:00",
         
         // 4. Календарь
-        calendarYear: 2027,
-        calendarMonth: 9, // 8 = август
-        calendarDay: 12,
+        calendarYear: 2026,
+        calendarMonth: 8, // 8 = август
+        calendarDay: 2,
         
         // 5. Место
         place1: {
@@ -166,7 +166,7 @@
         // 6. Ссылка на Telegram-чат
         telegramChat: "https://max.ru/join/wYFN2v_PftYUcBskORoW5gL2INOZaHNg09Ws_nve_SU",
         
-        // 7. ВАЖНО: Ссылка на ваш Google Apps Script
+        // 7. ВАЖНО: Ссылка на ваш Google Apps Script (замените на свою)
         googleScriptUrl: "https://script.google.com/macros/s/AKfycbzcnAK685P9E-qLqkubLNBdBgto1zDXS8L1855PysCTjkoIH6i6Hw2magHYZ_BswXbn/exec"
     };
 </script>
@@ -179,14 +179,13 @@
         <h1 class="hero-names" id="coupleNames"></h1>
     </section>
 
- 
 
     <!-- ПРИГЛАШЕНИЕ -->
     <section class="card dark">
         <h2>ДОРОГИЕ<br>ГОСТИ</h2>
         <p>Приглашаем отпраздновать самое важное событие в нашей жизни —<br>день нашей свадьбы!</p>
         <div class="divider"></div>
-        <div class="month-year"><span>СЕНТЕБРЯ</span><span id="yearLabel"></span></div>
+        <div class="month-year"><span>АВГУСТ</span><span id="yearLabel"></span></div>
         <div class="calendar" id="calendar"></div>
         <p style="margin-top:20px;">Мы будем рады видеть вас в кругу наших гостей!</p>
     </section>
@@ -293,18 +292,15 @@
         const firstDay = new Date(year, month, 1);
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         
-        // Получаем день недели первого дня (0 = Вс, 1 = Пн...)
         let firstDow = firstDay.getDay();
-        if (firstDow === 0) firstDow = 7; // делаем Вс = 7
+        if (firstDow === 0) firstDow = 7;
         
-        // Пустые ячейки до начала месяца
         for (let i = 1; i < firstDow; i++) {
             const el = document.createElement('div');
             el.className = 'day empty';
             cal.appendChild(el);
         }
 
-        // Дни месяца
         for (let d = 1; d <= daysInMonth; d++) {
             const el = document.createElement('div');
             el.className = 'day';
@@ -339,7 +335,7 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 4. Отправка формы в Google Таблицу
+    // 4. ОТПРАВКА ФОРМЫ В GOOGLE ТАБЛИЦУ (Обновленная версия)
     document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const form = e.target;
@@ -364,27 +360,34 @@
         status.textContent = '';
 
         try {
-            // Отправляем данные в Google Apps Script
-            // Используем no-cors, так как Google Script не отдаёт CORS-заголовки
-            await fetch(CONFIG.googleScriptUrl, {
+            // Отправляем как text/plain, чтобы избежать блокировки CORS
+            const response = await fetch(CONFIG.googleScriptUrl, {
                 method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain' },
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
                 body: JSON.stringify(data)
             });
 
-            status.style.color = '#b8a58b';
-            status.textContent = 'Спасибо! Ваш ответ сохранён.';
-            form.reset();
+            const result = await response.json();
+
+            if (result.result === "success") {
+                status.style.color = '#b8a58b';
+                status.textContent = 'Спасибо! Ваш ответ сохранён.';
+                form.reset();
+            } else {
+                throw new Error('Ошибка на стороне скрипта');
+            }
         } catch (err) {
-            console.error(err);
+            console.error('Ошибка:', err);
             status.style.color = '#ff6b6b';
-            status.textContent = 'Ошибка отправки. Попробуйте ещё раз.';
+            status.textContent = 'Ошибка отправки. Проверьте соединение или настройки скрипта.';
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Отправить';
         }
     });
 </script>
+
 </body>
 </html>
