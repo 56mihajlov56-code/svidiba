@@ -131,27 +131,15 @@
 </head>
 <body>
 
-<!-- ============================================= -->
-<!-- БЛОК НАСТРОЕК — МЕНЯЙТЕ ТОЛЬКО ЗДЕСЬ          -->
-<!-- ============================================= -->
 <script>
     const CONFIG = {
-        // 1. Главное фото пары
         heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
-        
-        // 2. Имена
         groomName: "КИРИЛЛ",
         brideName: "ДАРЬЯ",
-        
-        // 3. Дата свадьбы
         weddingDate: "2026-08-02T15:00:00",
-        
-        // 4. Календарь
         calendarYear: 2026,
-        calendarMonth: 8, // 8 = август
+        calendarMonth: 8, 
         calendarDay: 2,
-        
-        // 5. Место
         place1: {
             address: "Роспись пройдет по адресу:<br>ул. Молодогвардейская, 238<br>«Дворец бракосочетания»",
             image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600",
@@ -162,11 +150,7 @@
             image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600",
             mapLink: "https://yandex.ru/maps/?text=Красноармейская 15"
         },
-        
-        // 6. Ссылка на Telegram-чат
         telegramChat: "https://max.ru/join/wYFN2v_PftYUcBskORoW5gL2INOZaHNg09Ws_nve_SU",
-        
-        // 7. ВАЖНО: Ссылка на ваш Google Apps Script (замените на свою)
         googleScriptUrl: "https://script.google.com/macros/s/AKfycbzcnAK685P9E-qLqkubLNBdBgto1zDXS8L1855PysCTjkoIH6i6Hw2magHYZ_BswXbn/exec"
     };
 </script>
@@ -179,6 +163,15 @@
         <h1 class="hero-names" id="coupleNames"></h1>
     </section>
 
+    <!-- ТАЙМЕР (Я ВЕРНУЛ ЕГО ОБРАТНО) -->
+    <section class="card dark">
+        <div class="timer" id="timer">
+            <div><span id="days">0</span><small>дней</small></div>
+            <div><span id="hours">0</span><small>часов</small></div>
+            <div><span id="minutes">0</span><small>минут</small></div>
+            <div><span id="seconds">0</span><small>секунд</small></div>
+        </div>
+    </section>
 
     <!-- ПРИГЛАШЕНИЕ -->
     <section class="card dark">
@@ -261,24 +254,42 @@
 <script>
     /* ============ ЛОГИКА САЙТА ============ */
 
-    // 1. Заполнение данных из CONFIG
-    document.getElementById('heroPhoto').src = CONFIG.heroImage;
-    document.getElementById('coupleNames').innerHTML = `${CONFIG.groomName}<br>&<br>${CONFIG.brideName}`;
-    document.getElementById('yearLabel').textContent = CONFIG.calendarYear;
+    // 1. Заполнение данных из CONFIG (Добавлены проверки безопасности)
+    const elHero = document.getElementById('heroPhoto');
+    if (elHero) elHero.src = CONFIG.heroImage;
 
-    document.getElementById('place1Address').innerHTML = CONFIG.place1.address;
-    document.getElementById('place1Img').src = CONFIG.place1.image;
-    document.getElementById('place1Map').href = CONFIG.place1.mapLink;
+    const elNames = document.getElementById('coupleNames');
+    if (elNames) elNames.innerHTML = `${CONFIG.groomName}<br>&<br>${CONFIG.brideName}`;
 
-    document.getElementById('place2Address').innerHTML = CONFIG.place2.address;
-    document.getElementById('place2Img').src = CONFIG.place2.image;
-    document.getElementById('place2Map').href = CONFIG.place2.mapLink;
+    const elYear = document.getElementById('yearLabel');
+    if (elYear) elYear.textContent = CONFIG.calendarYear;
 
-    document.getElementById('telegramLink').href = CONFIG.telegramChat;
+    const elP1Addr = document.getElementById('place1Address');
+    if (elP1Addr) elP1Addr.innerHTML = CONFIG.place1.address;
+
+    const elP1Img = document.getElementById('place1Img');
+    if (elP1Img) elP1Img.src = CONFIG.place1.image;
+
+    const elP1Map = document.getElementById('place1Map');
+    if (elP1Map) elP1Map.href = CONFIG.place1.mapLink;
+
+    const elP2Addr = document.getElementById('place2Address');
+    if (elP2Addr) elP2Addr.innerHTML = CONFIG.place2.address;
+
+    const elP2Img = document.getElementById('place2Img');
+    if (elP2Img) elP2Img.src = CONFIG.place2.image;
+
+    const elP2Map = document.getElementById('place2Map');
+    if (elP2Map) elP2Map.href = CONFIG.place2.mapLink;
+
+    const elTg = document.getElementById('telegramLink');
+    if (elTg) elTg.href = CONFIG.telegramChat;
 
     // 2. Календарь
     function renderCalendar() {
         const cal = document.getElementById('calendar');
+        if (!cal) return;
+        
         const dows = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
         dows.forEach(d => {
             const el = document.createElement('div');
@@ -288,7 +299,7 @@
         });
 
         const year = CONFIG.calendarYear;
-        const month = CONFIG.calendarMonth - 1; // JS месяцы с 0
+        const month = CONFIG.calendarMonth - 1; 
         const firstDay = new Date(year, month, 1);
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         
@@ -313,12 +324,15 @@
 
     // 3. Таймер
     function updateTimer() {
+        const timerEl = document.getElementById('timer');
+        if (!timerEl) return; // Если таймера нет на странице, просто выходим
+
         const target = new Date(CONFIG.weddingDate).getTime();
         const now = new Date().getTime();
         const diff = target - now;
 
         if (diff < 0) {
-            document.getElementById('timer').innerHTML = '<div style="width:100%">Этот день настал!</div>';
+            timerEl.innerHTML = '<div style="width:100%">Этот день настал!</div>';
             return;
         }
 
@@ -327,66 +341,77 @@
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-        document.getElementById('days').textContent = days;
-        document.getElementById('hours').textContent = hours;
-        document.getElementById('minutes').textContent = minutes;
-        document.getElementById('seconds').textContent = seconds;
+        const dEl = document.getElementById('days');
+        if (dEl) dEl.textContent = days;
+        
+        const hEl = document.getElementById('hours');
+        if (hEl) hEl.textContent = hours;
+        
+        const mEl = document.getElementById('minutes');
+        if (mEl) mEl.textContent = minutes;
+        
+        const sEl = document.getElementById('seconds');
+        if (sEl) sEl.textContent = seconds;
     }
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 4. ОТПРАВКА ФОРМЫ В GOOGLE ТАБЛИЦУ (Обновленная версия)
-    document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const status = document.getElementById('formStatus');
-        const submitBtn = form.querySelector('.submit-btn');
+    // 4. Отправка формы
+    const rsvpForm = document.getElementById('rsvpForm');
+    if (rsvpForm) {
+        rsvpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const status = document.getElementById('formStatus');
+            const submitBtn = form.querySelector('.submit-btn');
 
-        // Собираем данные
-        const formData = new FormData(form);
-        const alcohol = formData.getAll('alcohol').join(', ');
-        
-        const data = {
-            name: formData.get('name'),
-            attend: formData.get('attend'),
-            guests: formData.get('guests'),
-            alcohol: alcohol,
-            date: new Date().toLocaleString('ru-RU')
-        };
+            const formData = new FormData(form);
+            const alcohol = formData.getAll('alcohol').join(', ');
+            
+            const data = {
+                name: formData.get('name'),
+                attend: formData.get('attend'),
+                guests: formData.get('guests'),
+                alcohol: alcohol,
+                date: new Date().toLocaleString('ru-RU')
+            };
 
-        // Блокируем кнопку
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
-        status.textContent = '';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+            if (status) status.textContent = '';
 
-        try {
-            // Отправляем как text/plain, чтобы избежать блокировки CORS
-            const response = await fetch(CONFIG.googleScriptUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify(data)
-            });
+            try {
+                const response = await fetch(CONFIG.googleScriptUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(data)
+                });
 
-            const result = await response.json();
+                const result = await response.json();
 
-            if (result.result === "success") {
-                status.style.color = '#b8a58b';
-                status.textContent = 'Спасибо! Ваш ответ сохранён.';
-                form.reset();
-            } else {
-                throw new Error('Ошибка на стороне скрипта');
+                if (result.result === "success") {
+                    if (status) {
+                        status.style.color = '#b8a58b';
+                        status.textContent = 'Спасибо! Ваш ответ сохранён.';
+                    }
+                    form.reset();
+                } else {
+                    throw new Error('Ошибка на стороне скрипта');
+                }
+            } catch (err) {
+                console.error('Ошибка:', err);
+                if (status) {
+                    status.style.color = '#ff6b6b';
+                    status.textContent = 'Ошибка отправки. Проверьте соединение или настройки скрипта.';
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить';
             }
-        } catch (err) {
-            console.error('Ошибка:', err);
-            status.style.color = '#ff6b6b';
-            status.textContent = 'Ошибка отправки. Проверьте соединение или настройки скрипта.';
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Отправить';
-        }
-    });
+        });
+    }
 </script>
 
 </body>
