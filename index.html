@@ -133,7 +133,9 @@
 
 <script>
     const CONFIG = {
-        heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+        // Название файла с фото (загрузите его в корень репозитория)
+        heroImage: "1.jpg",
+        
         groomName: "КИРИЛЛ",
         brideName: "ДАРЬЯ",
         weddingDate: "2026-08-02T15:00:00",
@@ -157,13 +159,13 @@
 
 <main class="container">
 
-    <!-- HERO -->
+    <!-- HERO (Главное фото) -->
     <section class="card hero">
         <img id="heroPhoto" class="hero-photo" alt="Фото пары">
         <h1 class="hero-names" id="coupleNames"></h1>
     </section>
 
-    <!-- ТАЙМЕР (Я ВЕРНУЛ ЕГО ОБРАТНО) -->
+    <!-- ТАЙМЕР -->
     <section class="card dark">
         <div class="timer" id="timer">
             <div><span id="days">0</span><small>дней</small></div>
@@ -242,7 +244,7 @@
     <!-- ОБЩИЙ ЧАТ -->
     <section class="card light">
         <h2>ОБЩИЙ ЧАТ</h2>
-        <p>Вступайте в наш чат в Telegram. Там мы будем делиться впечатлениями, эмоциями, фото и видео</p>
+        <p>Вступайте в наш чат. Там мы будем делиться впечатлениями, эмоциями, фото и видео</p>
         <div style="margin-top:20px;">
             <a id="telegramLink" href="#" target="_blank" class="btn dark-btn">Вступить в чат</a>
         </div>
@@ -254,7 +256,7 @@
 <script>
     /* ============ ЛОГИКА САЙТА ============ */
 
-    // 1. Заполнение данных из CONFIG (Добавлены проверки безопасности)
+    // 1. Заполнение данных из CONFIG (С проверками на наличие элементов)
     const elHero = document.getElementById('heroPhoto');
     if (elHero) elHero.src = CONFIG.heroImage;
 
@@ -325,7 +327,7 @@
     // 3. Таймер
     function updateTimer() {
         const timerEl = document.getElementById('timer');
-        if (!timerEl) return; // Если таймера нет на странице, просто выходим
+        if (!timerEl) return;
 
         const target = new Date(CONFIG.weddingDate).getTime();
         const now = new Date().getTime();
