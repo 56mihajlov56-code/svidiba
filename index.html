@@ -49,7 +49,13 @@
 
         /* HERO */
         .hero { padding: 0; overflow: hidden; position: relative; background: #000; }
-        .hero-photo { width: 100%; height: 480px; object-fit: cover; opacity: 0.9; display: block; }
+        .hero-photo { 
+            width: 100%; 
+            height: 400px; /* Уменьшили высоту, чтобы фото не было слишком огромным */
+            object-fit: cover; 
+            opacity: 0.9; 
+            display: block; 
+        }
         .hero-names {
             position: absolute;
             bottom: 40px;
@@ -76,26 +82,8 @@
         /* КАЛЕНДАРЬ */
         .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 0.8rem; }
         .calendar .dow { opacity: 0.5; font-size: 0.7rem; text-transform: uppercase; }
-        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; position: relative; }
-        
-        /* Стили для сердечка */
-        .calendar .day.highlight { 
-            color: var(--accent); 
-            font-weight: 600;
-            font-size: 1.1rem; /* Чуть крупнее для сердечка */
-        }
-        .calendar .day.highlight::after {
-            content: '♡'; /* Пустое сердечко, подходит по стилю */
-            position: absolute;
-            font-size: 2.2rem;
-            color: var(--accent);
-            z-index: -1;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            line-height: 1;
-        }
-        
+        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .calendar .day.highlight { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
         .calendar .day.empty { visibility: hidden; }
 
         /* МЕСТО */
@@ -262,7 +250,7 @@
                 <div class="color-circle" style="background-color: #9aaa85;"></div>
                 <span>Оливковый</span>
             </div>
-            <!-- Нежно-розовый стал еще более нежным и пастельным -->
+            <!-- Нежно-розовый стал еще более нежным -->
             <div class="dresscode-item">
                 <div class="color-circle" style="background-color: #fadadd;"></div>
                 <span>Нежно-розовый</span>
