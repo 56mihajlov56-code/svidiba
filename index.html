@@ -51,7 +51,7 @@
         .hero { padding: 0; overflow: hidden; position: relative; background: #000; }
         .hero-photo { 
             width: 100%; 
-            height: 400px; /* Уменьшили высоту, чтобы фото не было слишком огромным */
+            height: 400px; 
             object-fit: cover; 
             opacity: 0.9; 
             display: block; 
@@ -82,8 +82,37 @@
         /* КАЛЕНДАРЬ */
         .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 0.8rem; }
         .calendar .dow { opacity: 0.5; font-size: 0.7rem; text-transform: uppercase; }
-        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
-        .calendar .day.highlight { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+        
+        .calendar .day { 
+            aspect-ratio: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+            z-index: 1;
+        }
+        
+        /* Стили для сердечка */
+        .calendar .day.highlight { 
+            color: #1a1a1a; /* Темная цифра внутри сердечка */
+            font-weight: 600;
+        }
+        
+        .calendar .day.highlight::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent);
+            z-index: -1;
+            /* Векторное сердечко через SVG-маску */
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') center/contain no-repeat;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') center/contain no-repeat;
+        }
+        
         .calendar .day.empty { visibility: hidden; }
 
         /* МЕСТО */
@@ -162,21 +191,18 @@
 
 <script>
     const CONFIG = {
-        heroImage: "4.jpg", // Главное фото пары
-        
+        heroImage: "4.jpg", 
         groomName: "КИРИЛЛ",
         brideName: "ДАРЬЯ",
         weddingDate: "2027-06-11T15:00:00",
         calendarYear: 2027,
         calendarMonth: 6, 
         calendarDay: 11,
-        
         place2: {
             address: "Инфинити<br>просп. Победы, 114/4",
-            image: "5.jpg", // Фото места
+            image: "5.jpg", 
             mapLink: "https://yandex.ru/maps/org/infiniti/210822717951"
         },
-        
         telegramChat: "https://max.ru/join/wYFN2v_PftYUcBskORoW5gL2INOZaHNg09Ws_nve_SU",
         googleScriptUrl: "https://script.google.com/macros/s/AKfycbzcnAK685P9E-qLqkubLNBdBgto1zDXS8L1855PysCTjkoIH6i6Hw2magHYZ_BswXbn/exec"
     };
@@ -184,13 +210,11 @@
 
 <main class="container">
 
-    <!-- HERO (Главное фото) -->
     <section class="card hero">
         <img id="heroPhoto" class="hero-photo" alt="Фото пары">
         <h1 class="hero-names" id="coupleNames"></h1>
     </section>
 
-    <!-- ТАЙМЕР -->
     <section class="card dark">
         <div class="timer" id="timer">
             <div><span id="days">0</span><small>дней</small></div>
@@ -200,7 +224,6 @@
         </div>
     </section>
 
-    <!-- ПРИГЛАШЕНИЕ -->
     <section class="card dark">
         <h2>ДОРОГИЕ<br>ГОСТИ</h2>
         <p>Приглашаем отпраздновать самое важное событие в нашей жизни —<br>день нашей свадьбы!</p>
@@ -210,7 +233,6 @@
         <p style="margin-top:20px;">Мы будем рады видеть вас в кругу наших гостей!</p>
     </section>
 
-    <!-- МЕСТО ПРОВЕДЕНИЯ -->
     <section class="card light">
         <h2>МЕСТО<br>ПРОВЕДЕНИЯ</h2>
         <div class="place">
@@ -220,7 +242,6 @@
         </div>
     </section>
 
-    <!-- ДЕТАЛИ -->
     <section class="card light">
         <h2>ДЕТАЛИ</h2>
         <p>Пожалуйста, не дарите нам цветы —<br>нам будет грустно оставить их после праздника. Если вы хотите порадовать нас, оформите для неё цветочную подписку — пусть свежие букеты напоминают о тёплом дне ещё долго после свадьбы</p>
@@ -229,7 +250,6 @@
         </div>
     </section>
 
-    <!-- ДРЕСС-КОД -->
     <section class="card dark">
         <h2>ДРЕСС-КОД</h2>
         <p>Нам будет очень приятно, если вы поддержите цветовую гамму нашего праздника</p>
@@ -250,7 +270,6 @@
                 <div class="color-circle" style="background-color: #9aaa85;"></div>
                 <span>Оливковый</span>
             </div>
-            <!-- Нежно-розовый стал еще более нежным -->
             <div class="dresscode-item">
                 <div class="color-circle" style="background-color: #fadadd;"></div>
                 <span>Нежно-розовый</span>
@@ -266,7 +285,6 @@
         </div>
     </section>
 
-    <!-- АНКЕТА -->
     <section class="card dark">
         <h2>АНКЕТА</h2>
         <p>Подтвердите своё присутствие<br>до 1 апреля</p>
@@ -285,12 +303,10 @@
                 <input type="text" name="guests" placeholder="Анна, Иван, Стас">
             </label>
 
-            <!-- ВЫБОР ЕДЫ -->
             <p class="q-title">Предпочтения по еде<br><small>Можно выбрать несколько вариантов</small></p>
             <label class="check"><input type="checkbox" name="food" value="Рыба"> Рыба</label>
             <label class="check"><input type="checkbox" name="food" value="Мясо"> Мясо</label>
 
-            <!-- АЛКОГОЛЬ -->
             <p class="q-title">Предпочтения по алкоголю<br><small>Можно выбрать несколько вариантов</small></p>
             <label class="check"><input type="checkbox" name="alcohol" value="Шампанское"> Шампанское</label>
             <label class="check"><input type="checkbox" name="alcohol" value="Вино"> Вино</label>
@@ -298,7 +314,6 @@
             <label class="check"><input type="checkbox" name="alcohol" value="Сок"> Сок</label>
             <label class="check"><input type="checkbox" name="alcohol" value="Не пью алкоголь"> Не пью алкоголь</label>
 
-            <!-- СВОЙ ВАРИАНТ АЛКОГОЛЯ -->
             <label style="margin-top:15px;">Свой вариант (напишите, если чего-то не хватает)
                 <input type="text" name="alcohol_custom" placeholder="Например: Виски, Джин...">
             </label>
@@ -308,7 +323,6 @@
         </form>
     </section>
 
-    <!-- ОБЩИЙ ЧАТ -->
     <section class="card light">
         <h2>ОБЩИЙ ЧАТ</h2>
         <p>Вступайте в наш чат. Там мы будем делиться впечатлениями, эмоциями, фото и видео</p>
@@ -323,7 +337,6 @@
 <script>
     /* ============ ЛОГИКА САЙТА ============ */
 
-    // 1. Заполнение данных из CONFIG
     const elHero = document.getElementById('heroPhoto');
     if (elHero) elHero.src = CONFIG.heroImage;
 
@@ -345,7 +358,6 @@
     const elTg = document.getElementById('telegramLink');
     if (elTg) elTg.href = CONFIG.telegramChat;
 
-    // 2. Календарь
     function renderCalendar() {
         const cal = document.getElementById('calendar');
         if (!cal) return;
@@ -382,7 +394,6 @@
     }
     renderCalendar();
 
-    // 3. Таймер
     function updateTimer() {
         const timerEl = document.getElementById('timer');
         if (!timerEl) return;
@@ -416,7 +427,6 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 4. Отправка формы
     const rsvpForm = document.getElementById('rsvpForm');
     if (rsvpForm) {
         rsvpForm.addEventListener('submit', async (e) => {
