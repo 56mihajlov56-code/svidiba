@@ -76,8 +76,26 @@
         /* КАЛЕНДАРЬ */
         .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 0.8rem; }
         .calendar .dow { opacity: 0.5; font-size: 0.7rem; text-transform: uppercase; }
-        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
-        .calendar .day.highlight { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+        .calendar .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+        
+        /* Стили для сердечка */
+        .calendar .day.highlight { 
+            color: var(--accent); 
+            font-weight: 600;
+            font-size: 1.1rem; /* Чуть крупнее для сердечка */
+        }
+        .calendar .day.highlight::after {
+            content: '♡'; /* Пустое сердечко, подходит по стилю */
+            position: absolute;
+            font-size: 2.2rem;
+            color: var(--accent);
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+        
         .calendar .day.empty { visibility: hidden; }
 
         /* МЕСТО */
@@ -244,8 +262,9 @@
                 <div class="color-circle" style="background-color: #9aaa85;"></div>
                 <span>Оливковый</span>
             </div>
+            <!-- Нежно-розовый стал еще более нежным и пастельным -->
             <div class="dresscode-item">
-                <div class="color-circle" style="background-color: #f3c0cc;"></div>
+                <div class="color-circle" style="background-color: #fadadd;"></div>
                 <span>Нежно-розовый</span>
             </div>
             <div class="dresscode-item">
@@ -420,12 +439,10 @@
 
             const formData = new FormData(form);
             
-            // Собираем галочки
             const food = formData.getAll('food').join(', ');
             const alcoholChecks = formData.getAll('alcohol').join(', ');
             const alcoholCustom = formData.get('alcohol_custom');
             
-            // Объединяем алкоголь из галочек и свой вариант
             let finalAlcohol = alcoholChecks;
             if (alcoholCustom) {
                 finalAlcohol = finalAlcohol ? `${finalAlcohol}, ${alcoholCustom}` : alcoholCustom;
