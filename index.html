@@ -56,15 +56,29 @@
             opacity: 0.9; 
             display: block; 
         }
-        .hero-names {
+        /* Градиент снизу, чтобы текст в строке читался на любом фоне */
+        .hero::after {
+            content: "";
             position: absolute;
-            bottom: 40px;
             left: 0;
             right: 0;
-            font-size: 3.5rem;
+            bottom: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+            pointer-events: none;
+        }
+        .hero-names {
+            position: absolute;
+            bottom: 18px; /* В нижней зоне (как в обводке) */
+            left: 0;
+            right: 0;
+            font-size: 2.15rem; /* В одну строку по ширине */
             color: #fff;
-            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.85);
             line-height: 1;
+            white-space: nowrap; /* Запрещаем перенос на новую строку */
+            z-index: 2;
+            padding: 0 10px;
         }
 
         /* ТАЙМЕР */
@@ -91,12 +105,10 @@
             position: relative; 
         }
         
-        /* Стили для выделенного дня */
         .calendar .day.highlight { 
-            color: var(--text-light); /* Цифра светлая, так как сердечко контурное */
+            color: var(--text-light);
         }
 
-        /* Само сердечко (SVG) */
         .heart-svg {
             position: absolute;
             top: 50%;
@@ -108,7 +120,6 @@
             pointer-events: none;
         }
         
-        /* Цифра поверх сердечка */
         .day-text {
             position: relative;
             z-index: 1;
@@ -344,7 +355,8 @@
     if (elHero) elHero.src = CONFIG.heroImage;
 
     const elNames = document.getElementById('coupleNames');
-    if (elNames) elNames.innerHTML = `${CONFIG.groomName}<br>&<br>${CONFIG.brideName}`;
+    // В ОДНУ СТРОКУ:
+    if (elNames) elNames.textContent = `${CONFIG.groomName} & ${CONFIG.brideName}`;
 
     const elYear = document.getElementById('yearLabel');
     if (elYear) elYear.textContent = CONFIG.calendarYear;
@@ -387,7 +399,6 @@
             cal.appendChild(el);
         }
 
-        // Вставляем SVG сердечко (контурное)
         const heartSvg = `<svg class="heart-svg" viewBox="0 0 24 24" fill="none" stroke="#b8a58b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
         for (let d = 1; d <= daysInMonth; d++) {
