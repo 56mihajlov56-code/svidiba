@@ -69,14 +69,14 @@
         }
         .hero-names {
             position: absolute;
-            bottom: 18px; /* В нижней зоне (как в обводке) */
+            bottom: 18px;
             left: 0;
             right: 0;
-            font-size: 2.15rem; /* В одну строку по ширине */
+            font-size: 2.15rem;
             color: #fff;
             text-shadow: 0 2px 12px rgba(0,0,0,0.85);
             line-height: 1;
-            white-space: nowrap; /* Запрещаем перенос на новую строку */
+            white-space: nowrap;
             z-index: 2;
             padding: 0 10px;
         }
@@ -482,30 +482,25 @@
             if (status) status.textContent = '';
 
             try {
-                const response = await fetch(CONFIG.googleScriptUrl, {
+                await fetch(CONFIG.googleScriptUrl, {
                     method: 'POST',
+                    mode: 'no-cors',
                     headers: {
                         'Content-Type': 'text/plain;charset=utf-8',
                     },
                     body: JSON.stringify(data)
                 });
 
-                const result = await response.json();
-
-                if (result.result === "success") {
-                    if (status) {
-                        status.style.color = '#b8a58b';
-                        status.textContent = 'Спасибо! Ваш ответ сохранён.';
-                    }
-                    form.reset();
-                } else {
-                    throw new Error('Ошибка на стороне скрипта');
+                if (status) {
+                    status.style.color = '#b8a58b';
+                    status.textContent = 'Спасибо! Ваш ответ сохранён.';
                 }
+                form.reset();
             } catch (err) {
                 console.error('Ошибка:', err);
                 if (status) {
                     status.style.color = '#ff6b6b';
-                    status.textContent = 'Ошибка отправки. Проверьте соединение или настройки скрипта.';
+                    status.textContent = 'Ошибка отправки. Проверьте соединение.';
                 }
             } finally {
                 submitBtn.disabled = false;
